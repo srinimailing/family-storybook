@@ -266,6 +266,10 @@ async function syncFromFirebase(){
       state.family=config;
       state.screen="home";
     }
+    // Always sync groqKey from config so all family members get it automatically
+    if(config&&config.groqKey&&!state.groqKey){
+      state.groqKey=config.groqKey;
+    }
     saveAll();
     state.syncStatus="ok";
     updateSyncBar();
@@ -307,7 +311,7 @@ async function pushStory(story){
 }
 async function pushFamilyConfig(){
   if(!state.dbUrl||!state.familyCode||!state.family)return;
-  try{await dbPatch("config",{name:state.family.name,members:state.family.members,updatedAt:Date.now()});}
+  try{await dbPatch("config",{name:state.family.name,members:state.family.members,groqKey:state.groqKey||"",updatedAt:Date.now()});}
   catch(e){console.warn("[FSB] push config:",e.message);}
 }
 
@@ -846,7 +850,7 @@ function renderSettings(){
       }catch(e){out.innerHTML='<span style="color:var(--blush)">✗ Network error: '+esc(e.message)+'</span>';}
       this.textContent="🔌 Test Connection";this.disabled=false;
     };
-    document.getElementById("saveAIBtn").onclick=()=>{state.groqKey=document.getElementById("groqKeyInput").value.trim();saveAll();state.screen="home";render();showToast(state.groqKey?"Groq key saved ✨":"Saved");};
+    document.getElementById("saveAIBtn").onclick=()=>{state.groqKey=document.getElementById("groqKeyInput").value.trim();saveAll();pushFamilyConfig();state.screen="home";render();showToast(state.groqKey?"Groq key saved & shared with family ✨":"Saved");};
     const clr=document.getElementById("clearAIBtn");if(clr)clr.onclick=()=>{state.groqKey="";saveAll();render();showToast("Key removed");};
   }
 
@@ -903,6 +907,8 @@ function boot(){
     dbGet("config").then(config=>{
       if(config&&config.name){
         state.family=config;
+        // Pull groqKey from config so joining members get AI automatically
+        if(config.groqKey)state.groqKey=config.groqKey;
         state.entries={}; // Will be loaded by sync
         state.stories=[];
         saveAll();
