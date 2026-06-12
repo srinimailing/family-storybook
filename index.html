@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Family Storybook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1C1A2E;--deep:#2D2B45;--violet:#6C5CE7;--lav:#A29BFE;
+  --blush:#FD79A8;--gold:#FDCB6E;--mint:#00CEC9;--cream:#FFF9F0;
+  --paper:#FEF6E4;--muted:#8B88A8;--card:#252340;--bord:#3A375A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);min-height:100vh;overflow-y:auto}
+.app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--ink);position:relative;overflow-x:hidden;overflow-y:auto}
+.header{padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bord)}
+.header-title{font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--lav);letter-spacing:-.3px}
+.header-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.back-btn{background:var(--card);border:1px solid var(--bord);color:var(--lav);padding:6px 14px;border-radius:20px;font-size:13px;font-family:'Nunito',sans-serif;cursor:pointer;font-weight:700}
+.screen{padding:24px;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.setup-hero{text-align:center;padding:32px 0 24px}
+.setup-hero .big-emoji{font-size:64px;display:block;margin-bottom:16px}
+.setup-hero h1{font-family:'Lora',serif;font-size:28px;font-weight:600;color:var(--cream);line-height:1.2;margin-bottom:8px}
+.setup-hero p{color:var(--muted);font-size:14px;line-height:1.6}
+.field-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
+.input{width:100%;background:var(--card);border:1.5px solid var(--bord);border-radius:12px;padding:12px 16px;color:var(--cream);font-family:'Nunito',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+.input:focus{border-color:var(--violet)}
+.input::placeholder{color:var(--muted)}
+.input-sm{font-size:13px;padding:10px 14px;border-radius:10px}
+.section-gap{margin-top:24px}
+.member-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.member-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--bord);border-radius:14px;padding:10px 14px}
+.avatar-pick{font-size:28px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--deep);border-radius:50%;border:2px solid var(--bord);flex-shrink:0}
+.member-row .input{flex:1;padding:8px 12px;font-size:14px}
+.role-select{background:var(--card);border:1.5px solid var(--bord);border-radius:8px;padding:4px 8px;color:var(--cream);font-family:'Nunito',sans-serif;font-size:12px;outline:none;cursor:pointer}
+.remove-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}
+.add-member-btn{display:flex;align-items:center;gap:8px;color:var(--lav);background:none;border:1.5px dashed var(--bord);border-radius:14px;padding:10px 16px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:8px;justify-content:center}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;z-index:100}
+.modal{background:var(--deep);border-radius:24px 24px 0 0;padding:24px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto}
+.modal h3{font-size:16px;font-weight:800;margin-bottom:16px}
+.avatar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.avatar-option{font-size:32px;text-align:center;padding:10px;border-radius:12px;cursor:pointer;background:var(--card);border:2px solid transparent}
+.avatar-option.selected{border-color:var(--violet)}
+.btn-primary{width:100%;padding:16px;background:linear-gradient(135deg,var(--violet),#8E7CF8);border:none;border-radius:16px;color:#fff;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-top:24px;box-shadow:0 4px 20px rgba(108,92,231,.4)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-secondary{width:100%;padding:14px;background:var(--card);border:1.5px solid var(--bord);border-radius:16px;color:var(--lav);font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn-sm{padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;border:none}
+.btn-sm-outline{padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;background:var(--card);border:1.5px solid var(--bord);color:var(--lav)}
+.date-chip{display:inline-block;background:rgba(162,155,254,.12);border:1px solid rgba(162,155,254,.25);color:var(--lav);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.home-greeting h2{font-family:'Lora',serif;font-size:24px;font-weight:600;line-height:1.3}
+.home-greeting p{color:var(--muted);font-size:14px;margin-top:4px}
+.sync-bar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+.sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sync-dot.ok{background:var(--mint);box-shadow:0 0 6px var(--mint)}
+.sync-dot.syncing{background:var(--gold);animation:pulse 1s ease-in-out infinite}
+.sync-dot.error{background:var(--blush)}
+.sync-dot.off{background:var(--bord)}
+.members-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.member-card{background:var(--card);border:1.5px solid var(--bord);border-radius:18px;padding:16px;cursor:pointer;position:relative}
+.member-card.shared{border-color:rgba(0,206,201,.5);background:rgba(0,206,201,.06)}
+.member-avatar{font-size:36px;margin-bottom:8px;display:block}
+.member-name{font-size:15px;font-weight:800}
+.member-role{font-size:11px;color:var(--muted);margin-top:2px}
+.shared-dot{position:absolute;top:12px;right:12px;width:10px;height:10px;background:var(--mint);border-radius:50%;box-shadow:0 0 6px var(--mint)}
+.not-shared-dot{position:absolute;top:12px;right:12px;width:10px;height:10px;background:var(--bord);border-radius:50%}
+.progress-bar-wrap{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:14px 16px;margin-top:16px;display:flex;align-items:center;gap:12px}
+.progress-bar-track{flex:1;height:6px;background:var(--bord);border-radius:10px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--mint));border-radius:10px;transition:width .5s ease}
+.progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
+.create-story-btn{width:100%;padding:18px;background:linear-gradient(135deg,#FDCB6E,#F0932B);border:none;border-radius:18px;color:var(--ink);font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;cursor:pointer;margin-top:16px;box-shadow:0 6px 24px rgba(253,203,110,.35)}
+.create-story-btn:disabled{opacity:.35;cursor:not-allowed}
+.archive-link{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;font-weight:700;margin-top:12px;cursor:pointer;padding:8px}
+.member-hero{text-align:center;padding:20px 0 24px}
+.member-hero .big-avatar{font-size:72px;display:block;margin-bottom:12px}
+.member-hero h2{font-family:'Lora',serif;font-size:22px}
+.member-hero p{color:var(--muted);font-size:14px;margin-top:4px}
+.mood-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mood-btn{flex:1;min-width:56px;padding:10px 4px;background:var(--card);border:2px solid var(--bord);border-radius:14px;cursor:pointer;text-align:center}
+.mood-btn .mood-emoji{font-size:24px;display:block}
+.mood-btn .mood-label{font-size:10px;color:var(--muted);margin-top:3px;font-weight:700}
+.mood-btn.selected{border-color:var(--violet);background:rgba(108,92,231,.15)}
+.mood-btn.selected .mood-label{color:var(--lav)}
+.textarea{width:100%;background:var(--card);border:1.5px solid var(--bord);border-radius:14px;padding:14px 16px;color:var(--cream);font-family:'Nunito',sans-serif;font-size:14px;outline:none;resize:none;line-height:1.6;margin-top:10px}
+.textarea:focus{border-color:var(--violet)}
+.story-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+.story-loading .sparkle{font-size:56px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.story-loading p{font-family:'Lora',serif;font-size:18px;color:var(--lav);margin-top:20px;font-style:italic}
+.story-card{background:var(--paper);border-radius:20px;padding:24px;margin-top:8px;position:relative;overflow:hidden}
+.story-date{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--violet);margin-bottom:14px}
+.story-title{font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:16px}
+.story-body{font-family:'Lora',serif;font-size:15px;color:#3D3A55;line-height:1.85}
+.story-body p{margin-bottom:14px}
+.story-members-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid rgba(108,92,231,.12)}
+.story-member-chip{display:flex;align-items:center;gap:5px;background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.18);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--violet);font-weight:700}
+.archive-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.archive-card{background:var(--card);border:1.5px solid var(--bord);border-radius:16px;padding:16px;cursor:pointer}
+.archive-card-date{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.archive-card-title{font-family:'Lora',serif;font-size:16px;margin-top:4px;font-style:italic}
+.archive-card-members{display:flex;gap:4px;margin-top:8px;font-size:20px}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .empty-icon{font-size:48px;display:block;margin-bottom:12px}
+.voice-row{display:flex;gap:8px;align-items:flex-start;margin-top:10px}
+.voice-row .textarea{margin-top:0;flex:1}
+.mic-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--bord);background:var(--card);font-size:20px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.mic-btn.listening{background:var(--blush);border-color:var(--blush);animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(253,121,168,.5)}50%{box-shadow:0 0 0 12px rgba(253,121,168,0)}}
+.listen-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:rgba(108,92,231,.12);border:1.5px solid rgba(108,92,231,.35);border-radius:14px;color:var(--violet);font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-top:14px}
+.listen-btn.playing{background:var(--violet);color:#fff}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--mint);color:var(--ink);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:800;z-index:200;animation:toastIn .3s ease;max-width:90vw;text-align:center;line-height:1.4}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.ai-source-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:14px}
+.ai-source-badge.cowork{background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.3);color:var(--lav)}
+.ai-source-badge.gemini{background:rgba(0,206,201,.12);border:1px solid rgba(0,206,201,.3);color:var(--mint)}
+.ai-source-badge.builtin{background:rgba(139,136,168,.12);border:1px solid rgba(139,136,168,.25);color:var(--muted)}
+.info-box{background:var(--card);border:1.5px solid var(--bord);border-radius:16px;padding:16px;margin-bottom:16px}
+.info-box p{font-size:13px;color:var(--muted);line-height:1.7}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13px;color:var(--muted);line-height:1.6}
+.step-text strong{color:var(--cream)}
+.tab-row{display:flex;gap:8px;margin-bottom:20px;background:var(--card);border-radius:14px;padding:4px}
+.tab-btn{flex:1;padding:9px;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:var(--muted);transition:all .2s}
+.tab-btn.active{background:var(--violet);color:#fff}
+.code-box{display:flex;align-items:center;gap:8px;background:var(--deep);border:1.5px solid var(--violet);border-radius:12px;padding:12px 16px;margin-top:10px}
+.code-text{font-family:monospace;font-size:20px;font-weight:800;color:var(--lav);letter-spacing:3px;flex:1}
+.share-link-box{background:var(--deep);border:1px solid var(--bord);border-radius:10px;padding:10px 14px;margin-top:10px;word-break:break-all;font-size:11px;color:var(--muted);line-height:1.5}
+.join-hero{text-align:center;padding:40px 0 28px}
+.join-hero .big-emoji{font-size:72px;display:block;margin-bottom:16px}
+.join-hero h2{font-family:'Lora',serif;font-size:26px;color:var(--cream);line-height:1.2}
+.join-hero p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// ─────── Family Storybook v6 — Multi-device, Firebase Sync ───────
+const AVATARS=["🦁","🐼","🦊","🐸","🐻","🦋","🐬","🦄","🐧","🐨"];
+const MOODS=[{emoji:"😄",label:"Amazing"},{emoji:"😊",label:"Good"},{emoji:"😐",label:"Okay"},{emoji:"😔",label:"Hard"},{emoji:"😤",label:"Frustrated"}];
+const STYLES=[
+  {emoji:"🏰",label:"Fairy Tale",desc:"Castles, magic & wonder"},
+  {emoji:"🚀",label:"Space Adventure",desc:"Stars, planets & rockets"},
+  {emoji:"🦁",label:"Animal Kingdom",desc:"Everyone becomes an animal"},
+  {emoji:"🦸",label:"Superheroes",desc:"Everyday powers save the day"},
+  {emoji:"😂",label:"Silly & Funny",desc:"Giggles guaranteed"},
+  {emoji:"🌙",label:"Classic Bedtime",desc:"Gentle, warm & cozy"}
+];
+
+// ── state ──
+let state={
+  screen:"setup",
+  settingsTab:"ai",
+  family:null,
+  entries:{},
+  stories:[],
+  activeMember:null,
+  activeStory:null,
+  avatarModalIdx:null,
+  familyName:"",
+  members:[{id:"m1",name:"",avatar:"🦁",role:"head"},{id:"m2",name:"",avatar:"🐼",role:"member"}],
+  mood:"",good:"",hard:"",
+  storyStyle:null,
+  // AI
+  groqKey:"",
+  // Sync
+  dbUrl:"",        // Firebase RTDB URL e.g. https://xxx-default-rtdb.firebaseio.com
+  familyCode:"",   // 8-char code shared among family
+  syncStatus:"off" // off | syncing | ok | error
+};
+
+// ── persistence ──
+function saveAll(){
+  try{
+    localStorage.setItem("fsb_family",  JSON.stringify(state.family));
+    localStorage.setItem("fsb_entries", JSON.stringify(state.entries));
+    localStorage.setItem("fsb_stories", JSON.stringify(state.stories));
+    localStorage.setItem("fsb_groq",    state.groqKey||"");
+    localStorage.setItem("fsb_db",      state.dbUrl||"");
+    localStorage.setItem("fsb_code",    state.familyCode||"");
+  }catch(e){console.warn("save",e)}
+}
+function loadAll(){
+  try{
+    const f=localStorage.getItem("fsb_family");
+    const e=localStorage.getItem("fsb_entries");
+    const s=localStorage.getItem("fsb_stories");
+    if(f&&f!=="null"){state.family=JSON.parse(f);state.screen="home";}
+    if(e)state.entries=JSON.parse(e)||{};
+    if(s)state.stories=JSON.parse(s)||[];
+    state.groqKey=localStorage.getItem("fsb_groq")||"";
+    state.dbUrl=localStorage.getItem("fsb_db")||"";
+    state.familyCode=localStorage.getItem("fsb_code")||"";
+  }catch(e){console.warn("load",e)}
+}
+
+// ── helpers ──
+function todayStr(){return new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function todayKey(){return new Date().toISOString().split("T")[0]}
+function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function showToast(msg,dur=3000){
+  document.querySelectorAll(".toast").forEach(t=>t.remove());
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),dur);
+}
+function todayShared(mid){return !!(state.entries[todayKey()]||{})[mid]}
+function sharedCount(){return state.family?state.family.members.filter(m=>todayShared(m.id)).length:0}
+function generateCode(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let c="";for(let i=0;i<8;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function getShareLink(){
+  const base=location.href.split("?")[0];
+  const p=new URLSearchParams({db:state.dbUrl,code:state.familyCode});
+  return base+"?"+p.toString();
+}
+
+// ── Firebase RTDB REST ──
+function dbPath(path){
+  const base=state.dbUrl.replace(/\/+$/,"");
+  return `${base}/families/${state.familyCode}/${path}.json`;
+}
+async function dbGet(path){
+  const res=await fetch(dbPath(path));
+  if(!res.ok)throw new Error("DB read error "+res.status);
+  return res.json();
+}
+async function dbPatch(path,data){
+  const res=await fetch(dbPath(path),{
+    method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  if(!res.ok)throw new Error("DB write error "+res.status);
+  return res.json();
+}
+async function dbPut(path,data){
+  const res=await fetch(dbPath(path),{
+    method:"PUT",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  if(!res.ok)throw new Error("DB put error "+res.status);
+  return res.json();
+}
+
+let syncInterval=null;
+async function syncFromFirebase(){
+  if(!state.dbUrl||!state.familyCode)return;
+  state.syncStatus="syncing";updateSyncBar();
+  try{
+    const [entries,stories,config]=await Promise.all([
+      dbGet("entries"),
+      dbGet("stories"),
+      dbGet("config")
+    ]);
+    if(entries&&typeof entries==="object")state.entries=entries;
+    if(stories&&typeof stories==="object"){
+      state.stories=Object.values(stories).filter(Boolean).sort((a,b)=>b.id-a.id);
+    }
+    if(config&&config.name&&!state.family){
+      // Auto-load family config when joining via link
+      state.family=config;
+      state.screen="home";
+    }
+    saveAll();
+    state.syncStatus="ok";
+    updateSyncBar();
+    if(state.screen==="home")render();
+  }catch(e){
+    console.warn("[FSB] sync error:",e.message);
+    state.syncStatus="error";
+    updateSyncBar();
+  }
+}
+function updateSyncBar(){
+  const bar=document.getElementById("syncBar");
+  if(!bar)return;
+  const dot=bar.querySelector(".sync-dot");
+  const txt=bar.querySelector(".sync-txt");
+  if(!dot||!txt)return;
+  const map={off:{cls:"off",label:"Sync off — data stays on this device"},syncing:{cls:"syncing",label:"Syncing…"},ok:{cls:"ok",label:"Synced ✓"},error:{cls:"error",label:"Sync error — tap to retry"}};
+  const m=map[state.syncStatus]||map.off;
+  dot.className="sync-dot "+m.cls;
+  txt.textContent=m.label;
+}
+function startSync(){
+  stopSync();
+  syncFromFirebase();
+  syncInterval=setInterval(syncFromFirebase,30000);
+}
+function stopSync(){
+  if(syncInterval){clearInterval(syncInterval);syncInterval=null;}
+}
+async function pushEntry(memberId,data){
+  if(!state.dbUrl||!state.familyCode)return;
+  try{await dbPatch(`entries/${todayKey()}`,{[memberId]:data});}
+  catch(e){console.warn("[FSB] push entry:",e.message);}
+}
+async function pushStory(story){
+  if(!state.dbUrl||!state.familyCode)return;
+  try{await dbPatch("stories",{[story.id]:story});}
+  catch(e){console.warn("[FSB] push story:",e.message);}
+}
+async function pushFamilyConfig(){
+  if(!state.dbUrl||!state.familyCode||!state.family)return;
+  try{await dbPatch("config",{name:state.family.name,members:state.family.members,updatedAt:Date.now()});}
+  catch(e){console.warn("[FSB] push config:",e.message);}
+}
+
+// ── AI source ──
+function aiSource(){
+  if(window.cowork&&typeof window.cowork.askClaude==="function")return"cowork";
+  if(state.groqKey)return"gemini";
+  return"builtin";
+}
+
+// ── Story prompt ──
+function buildPrompt(participating,todayEntries,fam){
+  const lines=participating.map(m=>{
+    const e=todayEntries[m.id];
+    const mood=(MOODS.find(x=>x.emoji===e.mood)||{label:"thoughtful"}).label;
+    return `• ${m.name} felt ${mood}. Good: "${(e.good||"nothing noted").trim()}". Hard: "${(e.hard||"nothing noted").trim()}"`;
+  }).join("\n");
+  const style=state.storyStyle||STYLES[5];
+  const guides={"Fairy Tale":"Set in an enchanted kingdom; family members are royals or magical folk.","Space Adventure":"Set among the stars; the family crews a spaceship, their day becomes cosmic adventures.","Animal Kingdom":"Each member becomes a charming animal in a forest or meadow village.","Superheroes":"Each member has an everyday superpower; the day's events are their missions.","Silly & Funny":"Playfully absurd and full of giggles — keep the real heart of the day.","Classic Bedtime":"Warm, gentle, cozy — a soft classic bedtime tale."};
+  return `You are a warm family storyteller. Write a beautiful bedtime story for the ${fam} family (${todayStr()}).
+STYLE: ${style.label} — ${guides[style.label]||guides["Classic Bedtime"]}
+Rules: feature each member by name, weave their real day in, handle hard moments with empathy and family support, carry one gentle lesson (never preachy), end warmly, 4–6 paragraphs, flowing language for reading aloud.
+FIRST LINE = story title only (no prefix, no markdown). Then blank line. Then story.
+Family entries:\n${lines}`;
+}
+
+// ── Built-in fallback ──
+function generateStory(participating,todayEntries){
+  const fam=state.family.name;
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const parts=[pick([`Once upon a time, in the cozy home of the ${fam} family, another day came to a close.`,`The sun was setting over the ${fam} family's home, and what a day it had been.`,`Evening arrived, and the ${fam} family gathered as their day's stories waited to be told.`])];
+  participating.forEach(m=>{
+    const e=todayEntries[m.id];
+    const ml=(MOODS.find(x=>x.emoji===e.mood)||{label:"thoughtful"}).label.toLowerCase();
+    let p=`${m.avatar} ${m.name} was feeling ${ml} today.`;
+    const g=(e.good||"").trim(),h=(e.hard||"").trim();
+    if(g)p+=` Something wonderful happened — ${g}${g.endsWith(".")?"":"."} It filled the day with a little extra light.`;
+    if(h)p+=` But the day had its challenge: ${h}${h.endsWith(".")?"":"."} Like all true heroes, ${m.name} faced it bravely.`;
+    if(!g&&!h)p+=` Some days are quiet ones, and quiet days are chapters too.`;
+    parts.push(p);
+  });
+  parts.push(pick([`As the stars came out, the ${fam} family knew: whatever each day brings, they face it together. Goodnight. 🌙`,`Another page was written in the ${fam} family storybook. Every heart went to sleep a little braver. Sweet dreams. 🌙`]));
+  return{title:pick([`The ${fam} Family's Day`,`Tonight's Tale of the ${fam} Family`,`Another Chapter for the ${fam} Family`]),body:parts.join("\n\n")};
+}
+
+// ── Cowork AI ──
+async function generateWithCowork(prompt){
+  const r=await window.cowork.askClaude(prompt,[]);
+  return typeof r==="string"?r:(r?.text||r?.content||JSON.stringify(r));
+}
+
+// ── Groq AI ──
+const GROQ_MODELS=["llama-3.3-70b-versatile","llama-3.1-8b-instant","mixtral-8x7b-32768"];
+async function generateWithGroq(prompt){
+  if(!state.groqKey)throw new Error("No Groq key — add one in Settings → AI");
+  let lastErr=null;
+  for(const model of GROQ_MODELS){
+    try{
+      const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+state.groqKey},
+        body:JSON.stringify({model,messages:[{role:"user",content:prompt}],max_tokens:1200,temperature:0.9})
+      });
+      const d=await res.json();
+      if(!res.ok)throw new Error(d?.error?.message||"HTTP "+res.status);
+      const t=d?.choices?.[0]?.message?.content||"";
+      if(!t)throw new Error("Empty response");
+      return t.trim();
+    }catch(e){
+      lastErr=e;
+      if(/auth|invalid|unauthorized/i.test(e.message))throw e;
+    }
+  }
+  throw new Error(lastErr?.message||"All models failed");
+}
+
+// ── Unified AI story ──
+async function generateAIStory(participating,todayEntries){
+  const fam=state.family.name;
+  const prompt=buildPrompt(participating,todayEntries,fam);
+  const src=aiSource();
+  let raw="";
+  if(src==="cowork")raw=await generateWithCowork(prompt);
+  else if(src==="gemini")raw=await generateWithGroq(prompt);
+  else throw new Error("No AI — add a free Groq key in Settings → AI");
+  if(!raw)throw new Error("Empty AI response");
+  const lines=raw.trim().split("\n");
+  const title=lines[0].replace(/^#+\s*/,"").replace(/\*+/g,"").trim();
+  const body=lines.slice(1).join("\n").trim();
+  return{title:title||(fam+" Family Story"),body:body||raw,source:src};
+}
+
+// ── Voice input ──
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let activeRec=null;
+function startVoice(targetId,field,btn){
+  if(!SpeechRec){showToast("Voice not supported — try Chrome");return;}
+  if(activeRec){activeRec.stop();activeRec=null;document.querySelectorAll(".mic-btn").forEach(b=>{b.classList.remove("listening");b.textContent="🎤"});return;}
+  const rec=new SpeechRec();rec.lang=navigator.language||"en-US";rec.continuous=true;rec.interimResults=true;
+  const ta=document.getElementById(targetId);const base=ta.value?ta.value.trim()+" ":"";
+  rec.onresult=e=>{let f="",i="";for(let j=0;j<e.results.length;j++){if(e.results[j].isFinal)f+=e.results[j][0].transcript+" ";else i+=e.results[j][0].transcript;}ta.value=(base+f+i).trim();state[field]=base+f.trim();};
+  rec.onerror=e=>{if(e.error==="not-allowed")showToast("Microphone permission needed");stopU();};
+  rec.onend=()=>{state[field]=ta.value.trim();stopU();};
+  function stopU(){activeRec=null;btn.classList.remove("listening");btn.textContent="🎤";}
+  activeRec=rec;btn.classList.add("listening");btn.textContent="⏹";rec.start();showToast("Listening… tap ⏹ when done");
+}
+
+// ── Read aloud ──
+let speakingNow=false;
+function toggleReadAloud(story,btn){
+  if(!window.speechSynthesis){showToast("Read-aloud not supported");return;}
+  if(speakingNow){speechSynthesis.cancel();speakingNow=false;btn.classList.remove("playing");btn.innerHTML="🔊 Read Story Aloud";return;}
+  const txt=story.title+". "+story.body.replace(/[🌙✨🦁🐼🦊🐸🐻🦋🐬🦄🐧🐨😄😊😐😔😤]/g,"");
+  const u=new SpeechSynthesisUtterance(txt);u.rate=0.9;u.pitch=1.05;
+  const v=speechSynthesis.getVoices();
+  const pref=v.find(x=>/female|samantha|karen|moira|victoria/i.test(x.name))||v.find(x=>x.lang.startsWith(navigator.language?.slice(0,2)||"en"));
+  if(pref)u.voice=pref;
+  u.onend=()=>{speakingNow=false;btn.classList.remove("playing");btn.innerHTML="🔊 Read Story Aloud";};
+  speakingNow=true;btn.classList.add("playing");btn.innerHTML="⏸ Stop Reading";
+  speechSynthesis.speak(u);
+}
+
+// ─────── RENDERERS ───────
+const app=document.getElementById("app");
+function render(){
+  const s=state.screen;
+  if(s==="setup")renderSetup();
+  else if(s==="join")renderJoin();
+  else if(s==="home")renderHome();
+  else if(s==="shareday")renderShareDay();
+  else if(s==="story")renderStory();
+  else if(s==="archive")renderArchive();
+  else if(s==="settings")renderSettings();
+}
+
+// ── JOIN (URL-based) ──
+function renderJoin(){
+  const f=state.family;
+  app.innerHTML=`
+  <div class="screen">
+    <div class="join-hero">
+      <span class="big-emoji">📖</span>
+      <h2>You're joining<br>${f?esc(f.name)+" Family":"your family"}!</h2>
+      <p>Your family storybook is ready.<br>Each night, share your day and create a bedtime story together.</p>
+    </div>
+    <div style="background:var(--card);border:1.5px solid rgba(0,206,201,.3);border-radius:16px;padding:16px;margin-bottom:20px">
+      <div class="field-label" style="color:var(--mint)">Family Members</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+        ${f?f.members.map(m=>`<div style="display:flex;align-items:center;gap:6px;background:var(--deep);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700">${m.avatar} ${esc(m.name)}</div>`).join(""):"Loading…"}
+      </div>
+    </div>
+    <button class="btn-primary" id="startBtn">Open Family Storybook →</button>
+  </div>`;
+  document.getElementById("startBtn").onclick=()=>{state.screen="home";render();if(state.dbUrl&&state.familyCode)startSync();};
+}
+
+// ── SETUP ──
+function renderSetup(){
+  const m=state.members;
+  app.innerHTML=`
+  <div class="screen">
+    <div class="setup-hero">
+      <span class="big-emoji">📖</span>
+      <h1>Your Family Storybook</h1>
+      <p>Every day becomes a story.<br>Every story becomes a memory.</p>
+    </div>
+    <div class="field-label">Your Family Name</div>
+    <input class="input" id="famName" placeholder="e.g. The Johnsons" value="${esc(state.familyName)}">
+    <div class="section-gap">
+      <div class="field-label">Family Members</div>
+      <div class="member-list">
+        ${m.map((mem,i)=>`
+          <div class="member-row">
+            <div class="avatar-pick" data-avatari="${i}">${mem.avatar}</div>
+            <input class="input mname" data-i="${i}" placeholder="${i===0?"Parent name":"Member name"}" value="${esc(mem.name)}">
+            <select class="role-select" data-i="${i}">
+              <option value="head" ${mem.role==="head"?"selected":""}>Head</option>
+              <option value="member" ${mem.role==="member"?"selected":""}>Member</option>
+            </select>
+            ${m.length>2?`<button class="remove-btn" data-rm="${i}">×</button>`:""}
+          </div>`).join("")}
+      </div>
+      ${m.length<6?`<button class="add-member-btn" id="addMember">＋ Add family member</button>`:""}
+    </div>
+    <button class="btn-primary" id="beginBtn">Begin Our Story →</button>
+  </div>
+  ${state.avatarModalIdx!==null?`
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>Choose an avatar</h3>
+      <div class="avatar-grid">${AVATARS.map(a=>`<div class="avatar-option ${m[state.avatarModalIdx]?.avatar===a?"selected":""}" data-av="${a}">${a}</div>`).join("")}</div>
+    </div>
+  </div>`:""}`;
+  document.getElementById("famName").oninput=e=>{state.familyName=e.target.value};
+  document.querySelectorAll(".mname").forEach(inp=>{inp.oninput=e=>{state.members[+e.target.dataset.i].name=e.target.value}});
+  document.querySelectorAll(".role-select").forEach(s=>{s.onchange=e=>{state.members[+e.target.dataset.i].role=e.target.value}});
+  document.querySelectorAll(".avatar-pick").forEach(el=>{el.onclick=()=>{state.avatarModalIdx=+el.dataset.avatari;render()}});
+  document.querySelectorAll("[data-rm]").forEach(b=>{b.onclick=()=>{state.members.splice(+b.dataset.rm,1);render()}});
+  const add=document.getElementById("addMember");
+  if(add)add.onclick=()=>{const u=AVATARS.find(a=>!state.members.find(x=>x.avatar===a))||"🐧";state.members.push({id:"m"+Date.now(),name:"",avatar:u,role:"member"});render();};
+  const ov=document.getElementById("modalOverlay");
+  if(ov){
+    ov.onclick=e=>{if(e.target===ov){state.avatarModalIdx=null;render()}};
+    document.querySelectorAll(".avatar-option").forEach(o=>{o.onclick=()=>{state.members[state.avatarModalIdx].avatar=o.dataset.av;state.avatarModalIdx=null;render();}});
+  }
+  document.getElementById("beginBtn").onclick=()=>{
+    if(!state.familyName.trim())return showToast("Enter your family name ✏️");
+    if(state.members.some(x=>!x.name.trim()))return showToast("Name every family member ✏️");
+    state.family={name:state.familyName.trim(),members:JSON.parse(JSON.stringify(state.members))};
+    if(!state.familyCode)state.familyCode=generateCode();
+    saveAll();
+    state.screen="home";render();
+    showToast("Welcome to your family storybook! 📖");
+    // Push config if sync is set up
+    if(state.dbUrl)pushFamilyConfig();
+  };
+}
+
+// ── HOME ──
+function renderHome(){
+  const f=state.family;
+  const count=sharedCount();
+  const src=aiSource();
+  const syncOn=!!(state.dbUrl&&state.familyCode);
+  const settingsHint=src==="cowork"?"⚙️ Settings":src==="gemini"?"⚙️ AI Connected ✓":"⚙️ Set up AI & Sync →";
+  app.innerHTML=`
+  <div class="header">
+    <div><div class="header-title">${esc(f.name)} Family</div><div class="header-sub">Family Storybook</div></div>
+    <button class="back-btn" id="editBtn">Edit</button>
+  </div>
+  <div class="screen" style="padding-top:14px">
+    ${syncOn?`<div class="sync-bar" id="syncBar">
+      <div class="sync-dot ${state.syncStatus==="ok"?"ok":state.syncStatus==="syncing"?"syncing":state.syncStatus==="error"?"error":"off"}"></div>
+      <span class="sync-txt" style="flex:1">${state.syncStatus==="ok"?"Synced ✓":state.syncStatus==="syncing"?"Syncing…":state.syncStatus==="error"?"Sync error — tap to retry":"Sync off"}</span>
+      <button class="btn-sm-outline" id="refreshBtn" style="padding:4px 12px;font-size:11px">↻ Refresh</button>
+    </div>`:""}
+    <div class="date-chip">📅 ${todayStr()}</div>
+    <div class="home-greeting">
+      <h2>Who's sharing<br>their day?</h2>
+      <p>Tap your avatar to add your story</p>
+    </div>
+    <div class="members-grid">
+      ${f.members.map(m=>`
+        <div class="member-card ${todayShared(m.id)?"shared":""}" data-mid="${m.id}">
+          ${todayShared(m.id)?'<div class="shared-dot"></div>':'<div class="not-shared-dot"></div>'}
+          <span class="member-avatar">${m.avatar}</span>
+          <div class="member-name">${esc(m.name)}</div>
+          <div class="member-role">${m.role==="head"?"Family Head":"Family Member"}${todayShared(m.id)?" · ✓ Shared":""}</div>
+        </div>`).join("")}
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${(count/f.members.length)*100}%"></div></div>
+      <div class="progress-label">${count}/${f.members.length} shared today</div>
+    </div>
+    <button class="create-story-btn" id="createBtn" ${count===0?"disabled":""}>✨ Create Tonight's Story</button>
+    <div class="archive-link" id="archiveLink">📚 Story Archive (${state.stories.length}) →</div>
+    <div class="archive-link" id="settingsLink" style="margin-top:2px">${settingsHint}</div>
+  </div>`;
+  document.getElementById("editBtn").onclick=()=>{state.familyName=f.name;state.members=JSON.parse(JSON.stringify(f.members));state.screen="setup";render();};
+  document.querySelectorAll(".member-card").forEach(c=>{
+    c.onclick=()=>{
+      const m=f.members.find(x=>x.id===c.dataset.mid);
+      state.activeMember=m;
+      const ex=(state.entries[todayKey()]||{})[m.id];
+      state.mood=ex?.mood||"";state.good=ex?.good||"";state.hard=ex?.hard||"";
+      state.screen="shareday";render();
+    };
+  });
+  document.getElementById("createBtn").onclick=createStory;
+  document.getElementById("archiveLink").onclick=()=>{state.screen="archive";render();};
+  document.getElementById("settingsLink").onclick=()=>{state.screen="settings";render();};
+  const rb=document.getElementById("refreshBtn");
+  if(rb)rb.onclick=()=>syncFromFirebase();
+  if(syncOn&&state.syncStatus==="error"){
+    const sb=document.getElementById("syncBar");
+    if(sb)sb.onclick=()=>syncFromFirebase();
+  }
+}
+
+// ── SHARE DAY ──
+function renderShareDay(){
+  const m=state.activeMember;
+  app.innerHTML=`
+  <div class="header">
+    <div><div class="header-title">Share Your Day</div><div class="header-sub">${todayStr()}</div></div>
+    <button class="back-btn" id="backBtn">← Back</button>
+  </div>
+  <div class="screen" style="padding-top:12px">
+    <div class="member-hero">
+      <span class="big-avatar">${m.avatar}</span>
+      <h2>${esc(m.name)}'s Day</h2>
+      <p>Tell us how it went — in your own words</p>
+    </div>
+    <div class="field-label">How are you feeling?</div>
+    <div class="mood-row">
+      ${MOODS.map(md=>`<div class="mood-btn ${state.mood===md.emoji?"selected":""}" data-mood="${md.emoji}"><span class="mood-emoji">${md.emoji}</span><span class="mood-label">${md.label}</span></div>`).join("")}
+    </div>
+    <div class="section-gap">
+      <div class="field-label">What was good today?</div>
+      <div class="voice-row">
+        <textarea class="textarea" id="goodTxt" rows="3" placeholder="Type or tap 🎤 to speak…">${esc(state.good)}</textarea>
+        <button class="mic-btn" id="goodMic">🎤</button>
+      </div>
+    </div>
+    <div class="section-gap">
+      <div class="field-label">What was hard today?</div>
+      <div class="voice-row">
+        <textarea class="textarea" id="hardTxt" rows="3" placeholder="Type or tap 🎤 to speak…">${esc(state.hard)}</textarea>
+        <button class="mic-btn" id="hardMic">🎤</button>
+      </div>
+    </div>
+    <button class="btn-primary" id="saveDayBtn">Save My Day ✓</button>
+    <button class="btn-secondary" id="laterBtn">Maybe later</button>
+  </div>`;
+  document.getElementById("backBtn").onclick=()=>{state.screen="home";render();};
+  document.getElementById("laterBtn").onclick=()=>{state.screen="home";render();};
+  document.querySelectorAll(".mood-btn").forEach(b=>{b.onclick=()=>{state.mood=b.dataset.mood;render();}});
+  document.getElementById("goodTxt").oninput=e=>{state.good=e.target.value};
+  document.getElementById("hardTxt").oninput=e=>{state.hard=e.target.value};
+  document.getElementById("goodMic").onclick=function(){startVoice("goodTxt","good",this)};
+  document.getElementById("hardMic").onclick=function(){startVoice("hardTxt","hard",this)};
+  document.getElementById("saveDayBtn").onclick=async()=>{
+    if(!state.mood)return showToast("Pick a mood first");
+    const tk=todayKey();
+    if(!state.entries[tk])state.entries[tk]={};
+    const entry={mood:state.mood,good:state.good,hard:state.hard,savedAt:Date.now()};
+    state.entries[tk][m.id]=entry;
+    saveAll();
+    // Push to Firebase in background
+    pushEntry(m.id,entry);
+    state.screen="home";render();
+    showToast(`${m.name}'s day saved! ✨`+(state.dbUrl?" Syncing…":""));
+  };
+}
+
+// ── CREATE STORY FLOW ──
+function createStory(){
+  const tk=todayKey();
+  const todayEntries=state.entries[tk]||{};
+  const participating=state.family.members.filter(m=>todayEntries[m.id]);
+  if(participating.length===0)return showToast("No one has shared their day yet");
+  const src=aiSource();
+  if(src==="builtin"){showToast("Add a free Groq key in Settings → AI for AI stories ✨",4000);setTimeout(()=>{state.screen="settings";state.settingsTab="ai";render();},1200);return;}
+  renderStyleModal(participating,todayEntries,tk);
+}
+function renderStyleModal(participating,todayEntries,tk){
+  document.querySelectorAll(".modal-overlay").forEach(o=>o.remove());
+  const ov=document.createElement("div");ov.className="modal-overlay";
+  ov.innerHTML=`<div class="modal"><h3>✨ Pick tonight's story style</h3><div style="display:flex;flex-direction:column;gap:8px">${STYLES.map((s,i)=>`<div class="style-option" data-si="${i}" style="display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--bord);border-radius:14px;padding:12px 14px;cursor:pointer"><span style="font-size:28px">${s.emoji}</span><div><div style="font-weight:800;font-size:14px">${s.label}</div><div style="font-size:11px;color:var(--muted)">${s.desc}</div></div></div>`).join("")}</div></div>`;
+  document.body.appendChild(ov);
+  ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.querySelectorAll(".style-option").forEach(el=>{
+    el.onclick=()=>{state.storyStyle=STYLES[+el.dataset.si];ov.remove();startGeneration(participating,todayEntries,tk);};
+  });
+}
+function startGeneration(participating,todayEntries,tk){
+  const src=aiSource();const label=src==="cowork"?"Claude AI":"Groq AI";
+  app.innerHTML=`<div class="screen" style="padding-top:0"><div class="story-loading"><span class="sparkle">${state.storyStyle?state.storyStyle.emoji:"✨"}</span><p>Weaving your family's day into a ${state.storyStyle?state.storyStyle.label.toLowerCase()+" ":""}story with ${label}…</p></div></div>`;
+  finishStory(participating,todayEntries,tk);
+}
+async function finishStory(participating,todayEntries,tk){
+  let result=null,usedAI=false,aiSrc="builtin";
+  try{result=await generateAIStory(participating,todayEntries);usedAI=true;aiSrc=result.source;}
+  catch(e){console.error("[FSB] AI failed:",e);showToast("AI: "+(e.message||"error")+" — using built-in",4000);await new Promise(r=>setTimeout(r,300));result=generateStory(participating,todayEntries);}
+  const story={id:Date.now(),date:todayStr(),dateKey:tk,title:result.title,body:result.body,ai:usedAI,aiSrc,style:usedAI&&state.storyStyle?state.storyStyle.label:null,entrySnapshot:{participating:participating.map(m=>({id:m.id,name:m.name,avatar:m.avatar})),entries:todayEntries},members:participating.map(m=>({name:m.name,avatar:m.avatar}))};
+  state.stories.unshift(story);
+  saveAll();
+  pushStory(story); // sync to Firebase
+  state.activeStory=story;state.screen="story";render();
+}
+
+// ── STORY VIEW ──
+function renderStory(){
+  const s=state.activeStory;
+  const bc=s.aiSrc==="cowork"?"cowork":s.aiSrc==="gemini"?"gemini":"builtin";
+  const bl=s.aiSrc==="cowork"?"✨ Claude AI":s.aiSrc==="gemini"?"✨ Groq AI":"📝 Built-in";
+  app.innerHTML=`
+  <div class="header">
+    <div><div class="header-title">Tonight's Story</div><div class="header-sub">${esc(s.date)}</div></div>
+    <button class="back-btn" id="homeBtn">← Home</button>
+  </div>
+  <div class="screen" style="padding-top:16px">
+    <div class="ai-source-badge ${bc}">${bl}${s.style?" · "+esc(s.style):""}</div>
+    <div class="story-card">
+      <div class="story-date">${esc(s.date)}</div>
+      <div class="story-title">${esc(s.title)}</div>
+      <div class="story-body">${s.body.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+      <div class="story-members-row">${s.members.map(m=>`<div class="story-member-chip">${m.avatar} ${esc(m.name)}</div>`).join("")}</div>
+    </div>
+    <button class="listen-btn" id="listenBtn">🔊 Read Story Aloud</button>
+    ${!s.ai&&s.entrySnapshot?`<button class="btn-primary" id="enhBtn" style="margin-top:16px">✨ Enhance with AI</button>`:""}
+    <button class="btn-secondary" id="archBtn" style="margin-top:16px">📚 View All Stories</button>
+  </div>`;
+  document.getElementById("homeBtn").onclick=()=>{speechSynthesis?.cancel?.();speakingNow=false;state.screen="home";render();};
+  document.getElementById("archBtn").onclick=()=>{speechSynthesis?.cancel?.();speakingNow=false;state.screen="archive";render();};
+  document.getElementById("listenBtn").onclick=function(){toggleReadAloud(s,this)};
+  const eb=document.getElementById("enhBtn");if(eb)eb.onclick=()=>enhanceStory(s);
+}
+async function enhanceStory(s){
+  const snap=s.entrySnapshot;if(!snap)return showToast("Can't enhance this story");
+  const src=aiSource();if(src==="builtin"){state.screen="settings";state.settingsTab="ai";render();return;}
+  document.querySelectorAll(".modal-overlay").forEach(o=>o.remove());
+  const ov=document.createElement("div");ov.className="modal-overlay";
+  ov.innerHTML=`<div class="modal"><h3>✨ Enhance as which style?</h3><div style="display:flex;flex-direction:column;gap:8px">${STYLES.map((st,i)=>`<div class="style-option" data-si="${i}" style="display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--bord);border-radius:14px;padding:12px 14px;cursor:pointer"><span style="font-size:28px">${st.emoji}</span><div><div style="font-weight:800;font-size:14px">${st.label}</div><div style="font-size:11px;color:var(--muted)">${st.desc}</div></div></div>`).join("")}</div></div>`;
+  document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.querySelectorAll(".style-option").forEach(el=>{
+    el.onclick=async()=>{
+      state.storyStyle=STYLES[+el.dataset.si];ov.remove();
+      app.innerHTML=`<div class="screen" style="padding-top:0"><div class="story-loading"><span class="sparkle">${state.storyStyle.emoji}</span><p>Enhancing with AI…</p></div></div>`;
+      try{const r=await generateAIStory(snap.participating,snap.entries);s.title=r.title;s.body=r.body;s.ai=true;s.aiSrc=r.source;s.style=state.storyStyle.label;saveAll();pushStory(s);state.activeStory=s;showToast("Story enhanced! ✨");}
+      catch(e){console.error(e);showToast("Failed: "+(e.message||String(e)),4000);}
+      state.screen="story";render();
+    };
+  });
+}
+
+// ── ARCHIVE ──
+function renderArchive(){
+  app.innerHTML=`
+  <div class="header">
+    <div><div class="header-title">Story Archive</div><div class="header-sub">${state.stories.length} ${state.stories.length===1?"story":"stories"}</div></div>
+    <button class="back-btn" id="homeBtn">← Home</button>
+  </div>
+  <div class="screen" style="padding-top:16px">
+    ${state.stories.length===0?`<div class="empty-state"><span class="empty-icon">📭</span><p>No stories yet.<br>Share your day and create your first family story!</p></div>`:`<div class="archive-list">${state.stories.map(s=>`<div class="archive-card" data-sid="${s.id}"><div class="archive-card-date">${esc(s.date)}${s.ai?" · ✨":""}</div><div class="archive-card-title">${esc(s.title)}</div><div class="archive-card-members">${s.members.map(m=>m.avatar).join(" ")}</div></div>`).join("")}</div>`}
+  </div>`;
+  document.getElementById("homeBtn").onclick=()=>{state.screen="home";render();};
+  document.querySelectorAll(".archive-card").forEach(c=>{
+    c.onclick=()=>{state.activeStory=state.stories.find(s=>s.id==c.dataset.sid);state.screen="story";render();};
+  });
+}
+
+// ── SETTINGS ──
+function renderSettings(){
+  const tab=state.settingsTab||"ai";
+  const syncOn=!!(state.dbUrl&&state.familyCode);
+  const shareLink=syncOn?getShareLink():"";
+
+  app.innerHTML=`
+  <div class="header">
+    <div><div class="header-title">Settings</div><div class="header-sub">AI · Sync · Share</div></div>
+    <button class="back-btn" id="homeBtn">← Home</button>
+  </div>
+  <div class="screen" style="padding-top:16px">
+    <div class="tab-row">
+      <button class="tab-btn ${tab==="ai"?"active":""}" id="tabAI">🤖 AI</button>
+      <button class="tab-btn ${tab==="sync"?"active":""}" id="tabSync">🔄 Sync</button>
+      <button class="tab-btn ${tab==="host"?"active":""}" id="tabHost">🌐 Host</button>
+    </div>
+
+    ${tab==="ai"?`
+      <div class="info-box">
+        <p><strong style="color:var(--cream)">Free Groq key</strong> — no credit card, works immediately.</p>
+        <div class="steps" style="margin-top:10px">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>console.groq.com</strong> → sign up free</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Click <strong>API Keys → Create API Key</strong></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Copy the key (starts <strong>gsk_…</strong>) and paste below</div></div>
+        </div>
+      </div>
+      <div class="field-label">Groq API Key</div>
+      <input class="input" id="groqKeyInput" type="password" placeholder="gsk_…" value="${esc(state.groqKey)}">
+      <div id="testResult" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
+      <button class="btn-secondary" id="testBtn" style="margin-top:12px">🔌 Test Connection</button>
+      <button class="btn-primary" id="saveAIBtn">Save AI Key</button>
+      ${state.groqKey?`<button class="btn-secondary" id="clearAIBtn">Remove key</button>`:""}
+    `:""}
+
+    ${tab==="sync"?`
+      <div class="info-box">
+        <p><strong style="color:var(--cream)">Family Sync via Firebase</strong> — free, real-time. Every family member's entry syncs automatically so the nightly story includes everyone.</p>
+        <div class="steps" style="margin-top:10px">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>console.firebase.google.com</strong> → Create project (free)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Build → <strong>Realtime Database</strong> → Create database → Start in <strong>test mode</strong></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Copy the database URL (looks like <strong>https://xxx-default-rtdb.firebaseio.com</strong>)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Paste it below → Save → Share the link with your family</div></div>
+        </div>
+      </div>
+      <div class="field-label">Firebase Database URL</div>
+      <input class="input input-sm" id="dbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${esc(state.dbUrl)}">
+      <div id="syncTestResult" style="margin-top:10px;font-size:13px;line-height:1.6"></div>
+      <button class="btn-secondary" id="testSyncBtn" style="margin-top:12px">🔌 Test Connection</button>
+      <button class="btn-primary" id="saveSyncBtn">Save & Enable Sync</button>
+      ${syncOn?`
+      <div class="section-gap">
+        <div class="field-label">Family Code</div>
+        <div class="code-box">
+          <span class="code-text">${esc(state.familyCode)}</span>
+          <button class="btn-sm" style="background:var(--violet);color:#fff" id="copyCodeBtn">Copy</button>
+        </div>
+        <div class="field-label" style="margin-top:16px">Share link with family</div>
+        <div class="share-link-box" id="shareLinkBox">${esc(shareLink)}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn-sm-outline" style="flex:1" id="copyLinkBtn">📋 Copy Link</button>
+          <button class="btn-sm-outline" style="flex:1" id="newCodeBtn">🔄 New Code</button>
+        </div>
+      </div>`:""}
+      ${syncOn?`<button class="btn-secondary" id="clearSyncBtn" style="margin-top:10px">Disconnect sync</button>`:""}
+    `:""}
+
+    ${tab==="host"?`
+      <div class="info-box">
+        <p><strong style="color:var(--cream)">Host on GitHub Pages</strong> — free forever, works on any browser, any device. Your family opens a URL instead of downloading a file.</p>
+        <div class="steps" style="margin-top:10px">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>github.com</strong> → sign up free → New repository → name it <strong>family-storybook</strong> → Public</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Upload this HTML file, rename it to <strong>index.html</strong></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Repository <strong>Settings → Pages → Deploy from branch → main → / (root)</strong> → Save</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Your URL will be <strong>https://yourusername.github.io/family-storybook/</strong> — share it with family!</div></div>
+        </div>
+      </div>
+      <div class="info-box" style="border-color:rgba(253,203,110,.3);background:rgba(253,203,110,.06)">
+        <p style="color:var(--gold);font-weight:700;font-size:12px">💡 Tip</p>
+        <p style="margin-top:6px">After hosting, go to <strong style="color:var(--cream)">Settings → Sync</strong> to set up Firebase so all family members' data stays in sync across devices.</p>
+      </div>
+    `:""}
+  </div>`;
+
+  document.getElementById("homeBtn").onclick=()=>{state.screen="home";render();};
+  document.getElementById("tabAI").onclick=()=>{state.settingsTab="ai";render();};
+  document.getElementById("tabSync").onclick=()=>{state.settingsTab="sync";render();};
+  document.getElementById("tabHost").onclick=()=>{state.settingsTab="host";render();};
+
+  // AI tab
+  if(tab==="ai"){
+    document.getElementById("testBtn").onclick=async function(){
+      const key=document.getElementById("groqKeyInput").value.trim();
+      const out=document.getElementById("testResult");
+      if(!key){out.innerHTML='<span style="color:var(--blush)">Paste your key first.</span>';return;}
+      if(!key.startsWith("gsk_")){out.innerHTML='<span style="color:var(--blush)">⚠️ Groq keys start with <b>gsk_</b>. Get one free at console.groq.com → API Keys.</span>';return;}
+      this.textContent="Testing…";this.disabled=true;
+      out.innerHTML='<span style="color:var(--muted)">Contacting Groq…</span>';
+      try{
+        const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:[{role:"user",content:"Say hello in 3 words"}],max_tokens:20})});
+        const d=await res.json();
+        if(res.ok)out.innerHTML='<span style="color:var(--mint)">✓ Connected! Groq is working.</span>';
+        else{const m=d?.error?.message||"HTTP "+res.status;out.innerHTML='<span style="color:var(--blush)">✗ '+esc(m)+'</span>';}
+      }catch(e){out.innerHTML='<span style="color:var(--blush)">✗ Network error: '+esc(e.message)+'</span>';}
+      this.textContent="🔌 Test Connection";this.disabled=false;
+    };
+    document.getElementById("saveAIBtn").onclick=()=>{state.groqKey=document.getElementById("groqKeyInput").value.trim();saveAll();state.screen="home";render();showToast(state.groqKey?"Groq key saved ✨":"Saved");};
+    const clr=document.getElementById("clearAIBtn");if(clr)clr.onclick=()=>{state.groqKey="";saveAll();render();showToast("Key removed");};
+  }
+
+  // Sync tab
+  if(tab==="sync"){
+    document.getElementById("testSyncBtn").onclick=async function(){
+      const url=document.getElementById("dbUrlInput").value.trim().replace(/\/+$/,"");
+      const out=document.getElementById("syncTestResult");
+      if(!url){out.innerHTML='<span style="color:var(--blush)">Paste your database URL first.</span>';return;}
+      if(!url.startsWith("https://")){out.innerHTML='<span style="color:var(--blush)">URL should start with https://</span>';return;}
+      this.textContent="Testing…";this.disabled=true;
+      out.innerHTML='<span style="color:var(--muted)">Contacting Firebase…</span>';
+      try{
+        const res=await fetch(`${url}/ping.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:Date.now()})});
+        if(res.ok)out.innerHTML='<span style="color:var(--mint)">✓ Firebase connected! Save to enable sync.</span>';
+        else out.innerHTML='<span style="color:var(--blush)">✗ HTTP '+res.status+' — check your database URL and ensure rules allow read/write.</span>';
+      }catch(e){out.innerHTML='<span style="color:var(--blush)">✗ '+esc(e.message)+'</span>';}
+      this.textContent="🔌 Test Connection";this.disabled=false;
+    };
+    document.getElementById("saveSyncBtn").onclick=()=>{
+      const url=document.getElementById("dbUrlInput").value.trim().replace(/\/+$/,"");
+      if(!url)return showToast("Enter your Firebase URL first");
+      state.dbUrl=url;
+      if(!state.familyCode)state.familyCode=generateCode();
+      saveAll();
+      if(state.family)pushFamilyConfig();
+      startSync();
+      render();
+      showToast("Sync enabled! Share the link with your family ✨");
+    };
+    const cc=document.getElementById("copyCodeBtn");if(cc)cc.onclick=()=>{navigator.clipboard?.writeText(state.familyCode).then(()=>showToast("Code copied!")).catch(()=>showToast(state.familyCode));};
+    const cl=document.getElementById("copyLinkBtn");if(cl)cl.onclick=()=>{navigator.clipboard?.writeText(getShareLink()).then(()=>showToast("Share link copied! Send it to your family ✨")).catch(()=>showToast("Copy the link above"));};
+    const nc=document.getElementById("newCodeBtn");if(nc)nc.onclick=()=>{if(confirm("Generate a new family code? Old links will stop working.")){state.familyCode=generateCode();saveAll();if(state.family)pushFamilyConfig();render();showToast("New code generated");}};
+    const cs=document.getElementById("clearSyncBtn");if(cs)cs.onclick=()=>{stopSync();state.dbUrl="";state.familyCode="";state.syncStatus="off";saveAll();render();showToast("Sync disconnected");};
+  }
+}
+
+// ── BOOT ──
+function boot(){
+  loadAll();
+
+  // Check for join URL params
+  const params=new URLSearchParams(location.search);
+  const joinDb=params.get("db");
+  const joinCode=params.get("code");
+
+  if(joinDb&&joinCode){
+    // Someone opened a share link
+    state.dbUrl=joinDb;
+    state.familyCode=joinCode;
+    saveAll();
+    // Fetch family config from Firebase
+    state.syncStatus="syncing";
+    dbGet("config").then(config=>{
+      if(config&&config.name){
+        state.family=config;
+        state.entries={}; // Will be loaded by sync
+        state.stories=[];
+        saveAll();
+        state.screen="join";
+        render();
+        startSync();
+      }else{
+        // Family not set up yet on Firebase — go to setup
+        state.screen=state.family?"home":"setup";
+        render();
+        if(state.dbUrl)startSync();
+      }
+    }).catch(()=>{
+      state.screen=state.family?"home":"setup";
+      render();
+    });
+    return;
+  }
+
+  render();
+  // Start sync if already configured
+  if(state.dbUrl&&state.familyCode&&state.family){
+    startSync();
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
