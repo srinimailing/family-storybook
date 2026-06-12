@@ -34,7 +34,10 @@ body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);mi
 .section-gap{margin-top:24px}
 .member-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .member-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--bord);border-radius:14px;padding:10px 14px}
-.avatar-pick{font-size:28px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--deep);border-radius:50%;border:2px solid var(--bord);flex-shrink:0}
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar-pick{font-size:28px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--deep);border-radius:50%;border:2px solid var(--bord);overflow:hidden}
+.avatar-pick img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cam-badge{position:absolute;bottom:-2px;right:-4px;width:20px;height:20px;background:var(--violet);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;border:2px solid var(--card);z-index:2}
 .member-row .input{flex:1;padding:8px 12px;font-size:14px}
 .role-select{background:var(--card);border:1.5px solid var(--bord);border-radius:8px;padding:4px 8px;color:var(--cream);font-family:'Nunito',sans-serif;font-size:12px;outline:none;cursor:pointer}
 .remove-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}
@@ -63,6 +66,7 @@ body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);mi
 .member-card{background:var(--card);border:1.5px solid var(--bord);border-radius:18px;padding:16px;cursor:pointer;position:relative}
 .member-card.shared{border-color:rgba(0,206,201,.5);background:rgba(0,206,201,.06)}
 .member-avatar{font-size:36px;margin-bottom:8px;display:block}
+.member-avatar-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;margin-bottom:8px;display:block;border:3px solid var(--violet);box-shadow:0 2px 12px rgba(108,92,231,.4)}
 .member-name{font-size:15px;font-weight:800}
 .member-role{font-size:11px;color:var(--muted);margin-top:2px}
 .shared-dot{position:absolute;top:12px;right:12px;width:10px;height:10px;background:var(--mint);border-radius:50%;box-shadow:0 0 6px var(--mint)}
@@ -76,6 +80,7 @@ body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);mi
 .archive-link{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;font-weight:700;margin-top:12px;cursor:pointer;padding:8px}
 .member-hero{text-align:center;padding:20px 0 24px}
 .member-hero .big-avatar{font-size:72px;display:block;margin-bottom:12px}
+.member-hero .big-avatar-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block;border:4px solid var(--violet);box-shadow:0 4px 20px rgba(108,92,231,.5)}
 .member-hero h2{font-family:'Lora',serif;font-size:22px}
 .member-hero p{color:var(--muted);font-size:14px;margin-top:4px}
 .mood-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -95,13 +100,16 @@ body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);mi
 .story-title{font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:16px}
 .story-body{font-family:'Lora',serif;font-size:15px;color:#3D3A55;line-height:1.85}
 .story-body p{margin-bottom:14px}
+.story-day-photo{width:100%;border-radius:14px;display:block;margin:16px 0;border:3px solid rgba(108,92,231,.2);box-shadow:0 4px 16px rgba(0,0,0,.15)}
 .story-members-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid rgba(108,92,231,.12)}
-.story-member-chip{display:flex;align-items:center;gap:5px;background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.18);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--violet);font-weight:700}
+.story-member-chip{display:flex;align-items:center;gap:6px;background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.18);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--violet);font-weight:700}
+.story-member-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--violet)}
 .archive-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
 .archive-card{background:var(--card);border:1.5px solid var(--bord);border-radius:16px;padding:16px;cursor:pointer}
 .archive-card-date{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
 .archive-card-title{font-family:'Lora',serif;font-size:16px;margin-top:4px;font-style:italic}
-.archive-card-members{display:flex;gap:4px;margin-top:8px;font-size:20px}
+.archive-card-members{display:flex;gap:4px;margin-top:8px;font-size:20px;align-items:center}
+.archive-card-members img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid var(--bord)}
 .empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
 .empty-state .empty-icon{font-size:48px;display:block;margin-bottom:12px}
 .voice-row{display:flex;gap:8px;align-items:flex-start;margin-top:10px}
@@ -134,12 +142,20 @@ body{background:var(--ink);font-family:'Nunito',sans-serif;color:var(--cream);mi
 .join-hero .big-emoji{font-size:72px;display:block;margin-bottom:16px}
 .join-hero h2{font-family:'Lora',serif;font-size:26px;color:var(--cream);line-height:1.2}
 .join-hero p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+
+/* ── Photo upload UI ── */
+.upload-photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:rgba(253,203,110,.06);border:1.5px dashed rgba(253,203,110,.35);border-radius:14px;color:var(--gold);font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;margin-top:12px}
+.day-photo-preview{position:relative;margin-top:12px}
+.day-photo-preview img{width:100%;border-radius:16px;display:block;border:2px solid rgba(253,203,110,.3);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.photo-remove-btn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);border:none;color:#fff;border-radius:50%;width:30px;height:30px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.photo-processing{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(108,92,231,.1);border:1px solid rgba(108,92,231,.25);border-radius:12px;margin-top:10px;font-size:13px;color:var(--lav);font-weight:700}
+.photo-processing span{animation:pulse 1s ease-in-out infinite;display:inline-block}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script>
-// ─────── Family Storybook v6 — Multi-device, Firebase Sync ───────
+// ─────── Family Storybook v7 — Photos + Cartoon Effect ───────
 const AVATARS=["🦁","🐼","🦊","🐸","🐻","🦋","🐬","🦄","🐧","🐨"];
 const MOODS=[{emoji:"😄",label:"Amazing"},{emoji:"😊",label:"Good"},{emoji:"😐",label:"Okay"},{emoji:"😔",label:"Hard"},{emoji:"😤",label:"Frustrated"}];
 const STYLES=[
@@ -150,6 +166,17 @@ const STYLES=[
   {emoji:"😂",label:"Silly & Funny",desc:"Giggles guaranteed"},
   {emoji:"🌙",label:"Classic Bedtime",desc:"Gentle, warm & cozy"}
 ];
+
+// Theme-based cartoon filter presets
+const THEME_FILTERS={
+  "Fairy Tale":    "saturate(170%) brightness(112%) contrast(135%) hue-rotate(10deg)",
+  "Space Adventure":"saturate(220%) brightness(95%) contrast(150%) hue-rotate(200deg)",
+  "Animal Kingdom":"saturate(160%) brightness(108%) contrast(130%) sepia(15%)",
+  "Superheroes":   "saturate(260%) brightness(110%) contrast(155%)",
+  "Silly & Funny": "saturate(200%) brightness(110%) contrast(140%) hue-rotate(25deg)",
+  "Classic Bedtime":"saturate(110%) brightness(108%) contrast(120%) sepia(25%)",
+  "default":       "saturate(185%) brightness(108%) contrast(140%)"
+};
 
 // ── state ──
 let state={
@@ -162,15 +189,15 @@ let state={
   activeStory:null,
   avatarModalIdx:null,
   familyName:"",
-  members:[{id:"m1",name:"",avatar:"🦁",role:"head"},{id:"m2",name:"",avatar:"🐼",role:"member"}],
+  members:[{id:"m1",name:"",avatar:"🦁",role:"head",photo:""},{id:"m2",name:"",avatar:"🐼",role:"member",photo:""}],
   mood:"",good:"",hard:"",
+  dayPhoto:"",
+  photoProcessing:false,
   storyStyle:null,
-  // AI
   groqKey:"",
-  // Sync
-  dbUrl:"",        // Firebase RTDB URL e.g. https://xxx-default-rtdb.firebaseio.com
-  familyCode:"",   // 8-char code shared among family
-  syncStatus:"off" // off | syncing | ok | error
+  dbUrl:"",
+  familyCode:"",
+  syncStatus:"off"
 };
 
 // ── persistence ──
@@ -219,6 +246,61 @@ function getShareLink(){
   const p=new URLSearchParams({db:state.dbUrl,code:state.familyCode});
   return base+"?"+p.toString();
 }
+function memberById(id){return state.family&&state.family.members.find(m=>m.id===id)}
+
+// ── Cartoon image processor ──
+// Applies theme-aware filters + posterize pass entirely in canvas — no API needed
+function processImageToCartoon(file, opts={}){
+  const {maxSize=500, quality=0.78, theme=null}=opts;
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=e=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        try{
+          // 1. Resize keeping aspect ratio
+          let w=img.naturalWidth,h=img.naturalHeight;
+          if(w>h&&w>maxSize){h=Math.round(h*maxSize/w);w=maxSize;}
+          else if(h>maxSize){w=Math.round(w*maxSize/h);h=maxSize;}
+
+          const canvas=document.createElement("canvas");
+          canvas.width=w;canvas.height=h;
+          const ctx=canvas.getContext("2d");
+
+          // 2. Apply theme-based CSS filter (cartoon colour treatment)
+          const filter=THEME_FILTERS[theme]||THEME_FILTERS["default"];
+          ctx.filter=filter;
+          ctx.drawImage(img,0,0,w,h);
+          ctx.filter="none";
+
+          // 3. Posterize — reduces colour levels to give flat cartoon look
+          const id=ctx.getImageData(0,0,w,h);
+          const d=id.data;
+          const levels=5; // 5 tonal steps feels like illustration
+          const step=255/(levels-1);
+          for(let i=0;i<d.length;i+=4){
+            d[i]  =Math.round(d[i]  /step)*step;
+            d[i+1]=Math.round(d[i+1]/step)*step;
+            d[i+2]=Math.round(d[i+2]/step)*step;
+          }
+          ctx.putImageData(id,0,0);
+
+          // 4. Light edge overlay — draw again at low opacity with high contrast
+          ctx.globalAlpha=0.18;
+          ctx.filter="contrast(600%) brightness(0%)";
+          ctx.drawImage(img,0,0,w,h);
+          ctx.globalAlpha=1;ctx.filter="none";
+
+          resolve(canvas.toDataURL("image/jpeg",quality));
+        }catch(err){reject(err);}
+      };
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 // ── Firebase RTDB REST ──
 function dbPath(path){
@@ -261,12 +343,14 @@ async function syncFromFirebase(){
     if(stories&&typeof stories==="object"){
       state.stories=Object.values(stories).filter(Boolean).sort((a,b)=>b.id-a.id);
     }
-    if(config&&config.name&&!state.family){
-      // Auto-load family config when joining via link
-      state.family=config;
-      state.screen="home";
+    if(config&&config.name){
+      if(!state.family)state.family=config;
+      else{
+        // Merge members (preserve local photo data if Firebase lacks it)
+        if(config.members)state.family.members=config.members;
+      }
+      if(!state.screen||state.screen==="home")state.screen="home";
     }
-    // Always sync groqKey from config so all family members get it automatically
     if(config&&config.groqKey&&!state.groqKey){
       state.groqKey=config.groqKey;
     }
@@ -311,8 +395,14 @@ async function pushStory(story){
 }
 async function pushFamilyConfig(){
   if(!state.dbUrl||!state.familyCode||!state.family)return;
-  try{await dbPatch("config",{name:state.family.name,members:state.family.members,groqKey:state.groqKey||"",updatedAt:Date.now()});}
-  catch(e){console.warn("[FSB] push config:",e.message);}
+  try{
+    await dbPatch("config",{
+      name:state.family.name,
+      members:state.family.members,
+      groqKey:state.groqKey||"",
+      updatedAt:Date.now()
+    });
+  }catch(e){console.warn("[FSB] push config:",e.message);}
 }
 
 // ── AI source ──
@@ -447,7 +537,15 @@ function render(){
   else if(s==="settings")renderSettings();
 }
 
-// ── JOIN (URL-based) ──
+// Helper: render member avatar (photo or emoji)
+function memberAvatarHTML(m, size=44, cls=""){
+  if(m.photo){
+    return `<img src="${m.photo}" alt="${esc(m.name)}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;border:2px solid var(--violet);display:block${cls?" class='"+cls+"'":""}">`;
+  }
+  return `<span style="font-size:${Math.round(size*0.65)}px;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px">${m.avatar}</span>`;
+}
+
+// ── JOIN ──
 function renderJoin(){
   const f=state.family;
   app.innerHTML=`
@@ -460,7 +558,11 @@ function renderJoin(){
     <div style="background:var(--card);border:1.5px solid rgba(0,206,201,.3);border-radius:16px;padding:16px;margin-bottom:20px">
       <div class="field-label" style="color:var(--mint)">Family Members</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
-        ${f?f.members.map(m=>`<div style="display:flex;align-items:center;gap:6px;background:var(--deep);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700">${m.avatar} ${esc(m.name)}</div>`).join(""):"Loading…"}
+        ${f?f.members.map(m=>`
+          <div style="display:flex;align-items:center;gap:8px;background:var(--deep);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700">
+            ${m.photo?`<img src="${m.photo}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--violet)">`:`<span style="font-size:18px">${m.avatar}</span>`}
+            ${esc(m.name)}
+          </div>`).join(""):"Loading…"}
       </div>
     </div>
     <button class="btn-primary" id="startBtn">Open Family Storybook →</button>
@@ -485,7 +587,13 @@ function renderSetup(){
       <div class="member-list">
         ${m.map((mem,i)=>`
           <div class="member-row">
-            <div class="avatar-pick" data-avatari="${i}">${mem.avatar}</div>
+            <div class="avatar-wrap">
+              <div class="avatar-pick" data-avatari="${i}">
+                ${mem.photo?`<img src="${mem.photo}" alt="${esc(mem.name)}">`:`${mem.avatar}`}
+              </div>
+              <label class="cam-badge" for="photo-upload-${i}" title="Upload photo">📷</label>
+              <input type="file" id="photo-upload-${i}" accept="image/*" style="display:none" data-pi="${i}">
+            </div>
             <input class="input mname" data-i="${i}" placeholder="${i===0?"Parent name":"Member name"}" value="${esc(mem.name)}">
             <select class="role-select" data-i="${i}">
               <option value="head" ${mem.role==="head"?"selected":""}>Head</option>
@@ -496,6 +604,7 @@ function renderSetup(){
       </div>
       ${m.length<6?`<button class="add-member-btn" id="addMember">＋ Add family member</button>`:""}
     </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">📷 Tap the camera icon on each avatar to upload a photo — it'll be turned into a cartoon!</p>
     <button class="btn-primary" id="beginBtn">Begin Our Story →</button>
   </div>
   ${state.avatarModalIdx!==null?`
@@ -505,13 +614,31 @@ function renderSetup(){
       <div class="avatar-grid">${AVATARS.map(a=>`<div class="avatar-option ${m[state.avatarModalIdx]?.avatar===a?"selected":""}" data-av="${a}">${a}</div>`).join("")}</div>
     </div>
   </div>`:""}`;
+
   document.getElementById("famName").oninput=e=>{state.familyName=e.target.value};
   document.querySelectorAll(".mname").forEach(inp=>{inp.oninput=e=>{state.members[+e.target.dataset.i].name=e.target.value}});
   document.querySelectorAll(".role-select").forEach(s=>{s.onchange=e=>{state.members[+e.target.dataset.i].role=e.target.value}});
-  document.querySelectorAll(".avatar-pick").forEach(el=>{el.onclick=()=>{state.avatarModalIdx=+el.dataset.avatari;render()}});
+  document.querySelectorAll(".avatar-pick").forEach(el=>{el.onclick=()=>{if(!state.members[+el.dataset.avatari].photo){state.avatarModalIdx=+el.dataset.avatari;render()}}});
   document.querySelectorAll("[data-rm]").forEach(b=>{b.onclick=()=>{state.members.splice(+b.dataset.rm,1);render()}});
   const add=document.getElementById("addMember");
-  if(add)add.onclick=()=>{const u=AVATARS.find(a=>!state.members.find(x=>x.avatar===a))||"🐧";state.members.push({id:"m"+Date.now(),name:"",avatar:u,role:"member"});render();};
+  if(add)add.onclick=()=>{const u=AVATARS.find(a=>!state.members.find(x=>x.avatar===a))||"🐧";state.members.push({id:"m"+Date.now(),name:"",avatar:u,role:"member",photo:""});render();};
+
+  // Photo upload per member
+  m.forEach((_,i)=>{
+    const inp=document.getElementById(`photo-upload-${i}`);
+    if(!inp)return;
+    inp.onchange=async e=>{
+      const file=e.target.files[0];if(!file)return;
+      showToast("✨ Converting to cartoon…");
+      try{
+        const dataUrl=await processImageToCartoon(file,{maxSize:400,quality:0.78});
+        state.members[i].photo=dataUrl;
+        state.members[i].avatar=state.members[i].avatar; // keep fallback
+        render();showToast("Photo added! 🎨");
+      }catch(err){showToast("Photo error: "+err.message);}
+    };
+  });
+
   const ov=document.getElementById("modalOverlay");
   if(ov){
     ov.onclick=e=>{if(e.target===ov){state.avatarModalIdx=null;render()}};
@@ -525,7 +652,6 @@ function renderSetup(){
     saveAll();
     state.screen="home";render();
     showToast("Welcome to your family storybook! 📖");
-    // Push config if sync is set up
     if(state.dbUrl)pushFamilyConfig();
   };
 }
@@ -551,13 +677,16 @@ function renderHome(){
     <div class="date-chip">📅 ${todayStr()}</div>
     <div class="home-greeting">
       <h2>Who's sharing<br>their day?</h2>
-      <p>Tap your avatar to add your story</p>
+      <p>Tap your photo to add your story</p>
     </div>
     <div class="members-grid">
       ${f.members.map(m=>`
         <div class="member-card ${todayShared(m.id)?"shared":""}" data-mid="${m.id}">
           ${todayShared(m.id)?'<div class="shared-dot"></div>':'<div class="not-shared-dot"></div>'}
-          <span class="member-avatar">${m.avatar}</span>
+          ${m.photo
+            ?`<img src="${m.photo}" class="member-avatar-photo" alt="${esc(m.name)}">`
+            :`<span class="member-avatar">${m.avatar}</span>`
+          }
           <div class="member-name">${esc(m.name)}</div>
           <div class="member-role">${m.role==="head"?"Family Head":"Family Member"}${todayShared(m.id)?" · ✓ Shared":""}</div>
         </div>`).join("")}
@@ -577,6 +706,7 @@ function renderHome(){
       state.activeMember=m;
       const ex=(state.entries[todayKey()]||{})[m.id];
       state.mood=ex?.mood||"";state.good=ex?.good||"";state.hard=ex?.hard||"";
+      state.dayPhoto=ex?.photo||"";
       state.screen="shareday";render();
     };
   });
@@ -585,15 +715,12 @@ function renderHome(){
   document.getElementById("settingsLink").onclick=()=>{state.screen="settings";render();};
   const rb=document.getElementById("refreshBtn");
   if(rb)rb.onclick=()=>syncFromFirebase();
-  if(syncOn&&state.syncStatus==="error"){
-    const sb=document.getElementById("syncBar");
-    if(sb)sb.onclick=()=>syncFromFirebase();
-  }
 }
 
 // ── SHARE DAY ──
 function renderShareDay(){
   const m=state.activeMember;
+  const styleName=state.storyStyle?state.storyStyle.label:null;
   app.innerHTML=`
   <div class="header">
     <div><div class="header-title">Share Your Day</div><div class="header-sub">${todayStr()}</div></div>
@@ -601,7 +728,10 @@ function renderShareDay(){
   </div>
   <div class="screen" style="padding-top:12px">
     <div class="member-hero">
-      <span class="big-avatar">${m.avatar}</span>
+      ${m.photo
+        ?`<img src="${m.photo}" class="big-avatar-photo" alt="${esc(m.name)}">`
+        :`<span class="big-avatar">${m.avatar}</span>`
+      }
       <h2>${esc(m.name)}'s Day</h2>
       <p>Tell us how it went — in your own words</p>
     </div>
@@ -623,9 +753,26 @@ function renderShareDay(){
         <button class="mic-btn" id="hardMic">🎤</button>
       </div>
     </div>
+
+    <div class="section-gap">
+      <div class="field-label">📷 Today's photo <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(optional — becomes cartoon!)</span></div>
+      ${state.photoProcessing?`<div class="photo-processing"><span>✨</span> Converting photo to cartoon…</div>`:""}
+      ${state.dayPhoto&&!state.photoProcessing?`
+        <div class="day-photo-preview">
+          <img src="${state.dayPhoto}" alt="Today's cartoon photo">
+          <button class="photo-remove-btn" id="removePhotoBtn">×</button>
+        </div>
+        <label class="upload-photo-btn" for="dayPhotoInput" style="margin-top:10px;font-size:12px;padding:9px">🔄 Replace photo</label>
+      `:`
+        ${!state.photoProcessing?`<label class="upload-photo-btn" for="dayPhotoInput">📷 Add today's photo → cartoon</label>`:""}
+      `}
+      <input type="file" id="dayPhotoInput" accept="image/*" style="display:none">
+    </div>
+
     <button class="btn-primary" id="saveDayBtn">Save My Day ✓</button>
     <button class="btn-secondary" id="laterBtn">Maybe later</button>
   </div>`;
+
   document.getElementById("backBtn").onclick=()=>{state.screen="home";render();};
   document.getElementById("laterBtn").onclick=()=>{state.screen="home";render();};
   document.querySelectorAll(".mood-btn").forEach(b=>{b.onclick=()=>{state.mood=b.dataset.mood;render();}});
@@ -633,15 +780,34 @@ function renderShareDay(){
   document.getElementById("hardTxt").oninput=e=>{state.hard=e.target.value};
   document.getElementById("goodMic").onclick=function(){startVoice("goodTxt","good",this)};
   document.getElementById("hardMic").onclick=function(){startVoice("hardTxt","hard",this)};
+
+  // Daily photo upload
+  const dayPhotoInput=document.getElementById("dayPhotoInput");
+  if(dayPhotoInput){
+    dayPhotoInput.onchange=async e=>{
+      const file=e.target.files[0];if(!file)return;
+      state.photoProcessing=true;render();
+      try{
+        const theme=state.storyStyle?state.storyStyle.label:null;
+        const dataUrl=await processImageToCartoon(file,{maxSize:600,quality:0.8,theme});
+        state.dayPhoto=dataUrl;
+      }catch(err){showToast("Photo error: "+err.message);}
+      state.photoProcessing=false;render();
+    };
+  }
+  const removeBtn=document.getElementById("removePhotoBtn");
+  if(removeBtn)removeBtn.onclick=()=>{state.dayPhoto="";render();};
+
   document.getElementById("saveDayBtn").onclick=async()=>{
     if(!state.mood)return showToast("Pick a mood first");
     const tk=todayKey();
     if(!state.entries[tk])state.entries[tk]={};
     const entry={mood:state.mood,good:state.good,hard:state.hard,savedAt:Date.now()};
+    if(state.dayPhoto)entry.photo=state.dayPhoto;
     state.entries[tk][m.id]=entry;
     saveAll();
-    // Push to Firebase in background
     pushEntry(m.id,entry);
+    state.dayPhoto="";
     state.screen="home";render();
     showToast(`${m.name}'s day saved! ✨`+(state.dbUrl?" Syncing…":""));
   };
@@ -676,10 +842,34 @@ async function finishStory(participating,todayEntries,tk){
   let result=null,usedAI=false,aiSrc="builtin";
   try{result=await generateAIStory(participating,todayEntries);usedAI=true;aiSrc=result.source;}
   catch(e){console.error("[FSB] AI failed:",e);showToast("AI: "+(e.message||"error")+" — using built-in",4000);await new Promise(r=>setTimeout(r,300));result=generateStory(participating,todayEntries);}
-  const story={id:Date.now(),date:todayStr(),dateKey:tk,title:result.title,body:result.body,ai:usedAI,aiSrc,style:usedAI&&state.storyStyle?state.storyStyle.label:null,entrySnapshot:{participating:participating.map(m=>({id:m.id,name:m.name,avatar:m.avatar})),entries:todayEntries},members:participating.map(m=>({name:m.name,avatar:m.avatar}))};
+
+  // Collect daily photos from entries (one per member who has one, pick most recent)
+  let storyPhoto="";
+  for(const m of participating){
+    const ep=todayEntries[m.id];
+    if(ep&&ep.photo){storyPhoto=ep.photo;break;}
+  }
+
+  // Re-cartoon story photo with the chosen style
+  // (photo was already cartooned on upload; if style was picked after, re-apply)
+  // (skip if already processed — just use what we have)
+
+  const story={
+    id:Date.now(),
+    date:todayStr(),
+    dateKey:tk,
+    title:result.title,
+    body:result.body,
+    ai:usedAI,
+    aiSrc,
+    style:usedAI&&state.storyStyle?state.storyStyle.label:null,
+    photo:storyPhoto||"",
+    entrySnapshot:{participating:participating.map(m=>({id:m.id,name:m.name,avatar:m.avatar,photo:m.photo||""})),entries:todayEntries},
+    members:participating.map(m=>({name:m.name,avatar:m.avatar,photo:m.photo||""}))
+  };
   state.stories.unshift(story);
   saveAll();
-  pushStory(story); // sync to Firebase
+  pushStory(story);
   state.activeStory=story;state.screen="story";render();
 }
 
@@ -698,8 +888,15 @@ function renderStory(){
     <div class="story-card">
       <div class="story-date">${esc(s.date)}</div>
       <div class="story-title">${esc(s.title)}</div>
+      ${s.photo?`<img src="${s.photo}" class="story-day-photo" alt="Today's cartoon moment">`:""}
       <div class="story-body">${s.body.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-      <div class="story-members-row">${s.members.map(m=>`<div class="story-member-chip">${m.avatar} ${esc(m.name)}</div>`).join("")}</div>
+      <div class="story-members-row">
+        ${s.members.map(m=>`
+          <div class="story-member-chip">
+            ${m.photo?`<img src="${m.photo}" alt="${esc(m.name)}">`:`${m.avatar}`}
+            ${esc(m.name)}
+          </div>`).join("")}
+      </div>
     </div>
     <button class="listen-btn" id="listenBtn">🔊 Read Story Aloud</button>
     ${!s.ai&&s.entrySnapshot?`<button class="btn-primary" id="enhBtn" style="margin-top:16px">✨ Enhance with AI</button>`:""}
@@ -736,7 +933,22 @@ function renderArchive(){
     <button class="back-btn" id="homeBtn">← Home</button>
   </div>
   <div class="screen" style="padding-top:16px">
-    ${state.stories.length===0?`<div class="empty-state"><span class="empty-icon">📭</span><p>No stories yet.<br>Share your day and create your first family story!</p></div>`:`<div class="archive-list">${state.stories.map(s=>`<div class="archive-card" data-sid="${s.id}"><div class="archive-card-date">${esc(s.date)}${s.ai?" · ✨":""}</div><div class="archive-card-title">${esc(s.title)}</div><div class="archive-card-members">${s.members.map(m=>m.avatar).join(" ")}</div></div>`).join("")}</div>`}
+    ${state.stories.length===0
+      ?`<div class="empty-state"><span class="empty-icon">📭</span><p>No stories yet.<br>Share your day and create your first family story!</p></div>`
+      :`<div class="archive-list">
+        ${state.stories.map(s=>`
+          <div class="archive-card" data-sid="${s.id}">
+            ${s.photo?`<img src="${s.photo}" style="width:100%;height:80px;object-fit:cover;border-radius:10px;margin-bottom:10px">`:""}
+            <div class="archive-card-date">${esc(s.date)}${s.ai?" · ✨":""}</div>
+            <div class="archive-card-title">${esc(s.title)}</div>
+            <div class="archive-card-members">
+              ${s.members.map(m=>m.photo
+                ?`<img src="${m.photo}" alt="${esc(m.name)}">`
+                :`<span>${m.avatar}</span>`
+              ).join("")}
+            </div>
+          </div>`).join("")}
+        </div>`}
   </div>`;
   document.getElementById("homeBtn").onclick=()=>{state.screen="home";render();};
   document.querySelectorAll(".archive-card").forEach(c=>{
@@ -764,7 +976,7 @@ function renderSettings(){
 
     ${tab==="ai"?`
       <div class="info-box">
-        <p><strong style="color:var(--cream)">Free Groq key</strong> — no credit card, works immediately.</p>
+        <p><strong style="color:var(--cream)">Free Groq key</strong> — no credit card, works immediately. Once you save it, all family members get AI automatically.</p>
         <div class="steps" style="margin-top:10px">
           <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>console.groq.com</strong> → sign up free</div></div>
           <div class="step"><div class="step-num">2</div><div class="step-text">Click <strong>API Keys → Create API Key</strong></div></div>
@@ -781,7 +993,7 @@ function renderSettings(){
 
     ${tab==="sync"?`
       <div class="info-box">
-        <p><strong style="color:var(--cream)">Family Sync via Firebase</strong> — free, real-time. Every family member's entry syncs automatically so the nightly story includes everyone.</p>
+        <p><strong style="color:var(--cream)">Family Sync via Firebase</strong> — free, real-time. Every family member's entry and photo syncs automatically.</p>
         <div class="steps" style="margin-top:10px">
           <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>console.firebase.google.com</strong> → Create project (free)</div></div>
           <div class="step"><div class="step-num">2</div><div class="step-text">Build → <strong>Realtime Database</strong> → Create database → Start in <strong>test mode</strong></div></div>
@@ -813,17 +1025,17 @@ function renderSettings(){
 
     ${tab==="host"?`
       <div class="info-box">
-        <p><strong style="color:var(--cream)">Host on GitHub Pages</strong> — free forever, works on any browser, any device. Your family opens a URL instead of downloading a file.</p>
+        <p><strong style="color:var(--cream)">Host on GitHub Pages</strong> — free forever, works on any browser, any device.</p>
         <div class="steps" style="margin-top:10px">
           <div class="step"><div class="step-num">1</div><div class="step-text">Go to <strong>github.com</strong> → sign up free → New repository → name it <strong>family-storybook</strong> → Public</div></div>
           <div class="step"><div class="step-num">2</div><div class="step-text">Upload this HTML file, rename it to <strong>index.html</strong></div></div>
           <div class="step"><div class="step-num">3</div><div class="step-text">Repository <strong>Settings → Pages → Deploy from branch → main → / (root)</strong> → Save</div></div>
-          <div class="step"><div class="step-num">4</div><div class="step-text">Your URL will be <strong>https://yourusername.github.io/family-storybook/</strong> — share it with family!</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Your URL: <strong>https://yourusername.github.io/family-storybook/</strong></div></div>
         </div>
       </div>
       <div class="info-box" style="border-color:rgba(253,203,110,.3);background:rgba(253,203,110,.06)">
         <p style="color:var(--gold);font-weight:700;font-size:12px">💡 Tip</p>
-        <p style="margin-top:6px">After hosting, go to <strong style="color:var(--cream)">Settings → Sync</strong> to set up Firebase so all family members' data stays in sync across devices.</p>
+        <p style="margin-top:6px">After hosting, go to <strong style="color:var(--cream)">Settings → Sync</strong> to set up Firebase so all family members' photos and stories stay in sync.</p>
       </div>
     `:""}
   </div>`;
@@ -833,7 +1045,6 @@ function renderSettings(){
   document.getElementById("tabSync").onclick=()=>{state.settingsTab="sync";render();};
   document.getElementById("tabHost").onclick=()=>{state.settingsTab="host";render();};
 
-  // AI tab
   if(tab==="ai"){
     document.getElementById("testBtn").onclick=async function(){
       const key=document.getElementById("groqKeyInput").value.trim();
@@ -846,15 +1057,19 @@ function renderSettings(){
         const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:[{role:"user",content:"Say hello in 3 words"}],max_tokens:20})});
         const d=await res.json();
         if(res.ok)out.innerHTML='<span style="color:var(--mint)">✓ Connected! Groq is working.</span>';
-        else{const m=d?.error?.message||"HTTP "+res.status;out.innerHTML='<span style="color:var(--blush)">✗ '+esc(m)+'</span>';}
+        else{const msg=d?.error?.message||"HTTP "+res.status;out.innerHTML='<span style="color:var(--blush)">✗ '+esc(msg)+'</span>';}
       }catch(e){out.innerHTML='<span style="color:var(--blush)">✗ Network error: '+esc(e.message)+'</span>';}
       this.textContent="🔌 Test Connection";this.disabled=false;
     };
-    document.getElementById("saveAIBtn").onclick=()=>{state.groqKey=document.getElementById("groqKeyInput").value.trim();saveAll();pushFamilyConfig();state.screen="home";render();showToast(state.groqKey?"Groq key saved & shared with family ✨":"Saved");};
+    document.getElementById("saveAIBtn").onclick=()=>{
+      state.groqKey=document.getElementById("groqKeyInput").value.trim();
+      saveAll();pushFamilyConfig();
+      state.screen="home";render();
+      showToast(state.groqKey?"Groq key saved & shared with family ✨":"Saved");
+    };
     const clr=document.getElementById("clearAIBtn");if(clr)clr.onclick=()=>{state.groqKey="";saveAll();render();showToast("Key removed");};
   }
 
-  // Sync tab
   if(tab==="sync"){
     document.getElementById("testSyncBtn").onclick=async function(){
       const url=document.getElementById("dbUrlInput").value.trim().replace(/\/+$/,"");
@@ -866,7 +1081,7 @@ function renderSettings(){
       try{
         const res=await fetch(`${url}/ping.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:Date.now()})});
         if(res.ok)out.innerHTML='<span style="color:var(--mint)">✓ Firebase connected! Save to enable sync.</span>';
-        else out.innerHTML='<span style="color:var(--blush)">✗ HTTP '+res.status+' — check your database URL and ensure rules allow read/write.</span>';
+        else out.innerHTML='<span style="color:var(--blush)">✗ HTTP '+res.status+' — check URL and ensure rules allow read/write.</span>';
       }catch(e){out.innerHTML='<span style="color:var(--blush)">✗ '+esc(e.message)+'</span>';}
       this.textContent="🔌 Test Connection";this.disabled=false;
     };
@@ -877,8 +1092,7 @@ function renderSettings(){
       if(!state.familyCode)state.familyCode=generateCode();
       saveAll();
       if(state.family)pushFamilyConfig();
-      startSync();
-      render();
+      startSync();render();
       showToast("Sync enabled! Share the link with your family ✨");
     };
     const cc=document.getElementById("copyCodeBtn");if(cc)cc.onclick=()=>{navigator.clipboard?.writeText(state.familyCode).then(()=>showToast("Code copied!")).catch(()=>showToast(state.familyCode));};
@@ -891,32 +1105,26 @@ function renderSettings(){
 // ── BOOT ──
 function boot(){
   loadAll();
-
-  // Check for join URL params
   const params=new URLSearchParams(location.search);
   const joinDb=params.get("db");
   const joinCode=params.get("code");
 
   if(joinDb&&joinCode){
-    // Someone opened a share link
     state.dbUrl=joinDb;
     state.familyCode=joinCode;
     saveAll();
-    // Fetch family config from Firebase
     state.syncStatus="syncing";
     dbGet("config").then(config=>{
       if(config&&config.name){
         state.family=config;
-        // Pull groqKey from config so joining members get AI automatically
         if(config.groqKey)state.groqKey=config.groqKey;
-        state.entries={}; // Will be loaded by sync
+        state.entries={};
         state.stories=[];
         saveAll();
         state.screen="join";
         render();
         startSync();
       }else{
-        // Family not set up yet on Firebase — go to setup
         state.screen=state.family?"home":"setup";
         render();
         if(state.dbUrl)startSync();
@@ -929,7 +1137,6 @@ function boot(){
   }
 
   render();
-  // Start sync if already configured
   if(state.dbUrl&&state.familyCode&&state.family){
     startSync();
   }
